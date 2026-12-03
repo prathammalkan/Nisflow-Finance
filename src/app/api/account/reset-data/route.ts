@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { checkResetDataRateLimit } from '@/lib/security/rate-limit';
+import {
+  listAllStorageFilePaths,
+  purgeUserStorageFolder,
+  type StorageClientLike,
+} from '@/lib/supabase/storage-cleanup';
 
 export type ResetLifecycleState =
   | 'PREPARING'
@@ -80,18 +85,12 @@ export async function POST(req: Request) {
 
     let storageDeletedCount = 0;
     try {
-      const { data: fileList, error: listError } = await supabase.storage
-        .from('documents')
-        .list(user.id, { limit: 1000 });
-
-      if (listError) throw new Error(listError.message);
-
-      const filePaths = (fileList || []).map((file) => `${user.id}/${file.name}`);
-      if (filePaths.length) {
-        const { error: removeError } = await supabase.storage.from('documents').remove(filePaths);
-        if (removeError) throw new Error(removeError.message);
-        storageDeletedCount = filePaths.length;
-      }
+      const { deletedCount } = await purgeUserStorageFolder(
+        supabase as unknown as StorageClientLike,
+        'documents',
+        user.id
+      );
+      storageDeletedCount = deletedCount;
     } catch (error) {
       console.error('[DATA_RESET_STORAGE_FAILED]', { resetId, message: error instanceof Error ? error.message : 'unknown' });
       return NextResponse.json(
@@ -111,16 +110,24 @@ export async function POST(req: Request) {
     const { data: previewData, error: verifyDbError } = await (supabase.rpc as any)('preview_user_data_reset');
     const remainingDbRecords = Number((previewData as { totalRecords?: number } | null)?.totalRecords || 0);
 
-    const { data: remainingFiles, error: verifyStorageError } = await supabase.storage
-      .from('documents')
-      .list(user.id, { limit: 1000 });
+    let remainingFiles: string[] = [];
+    let verifyStorageError: Error | null = null;
+    try {
+      remainingFiles = await listAllStorageFilePaths(
+        supabase as unknown as StorageClientLike,
+        'documents',
+        user.id
+      );
+    } catch (err) {
+      verifyStorageError = err instanceof Error ? err : new Error('Storage verification failed');
+    }
 
-    if (verifyDbError || remainingDbRecords !== 0 || verifyStorageError || (remainingFiles?.length || 0) !== 0) {
+    if (verifyDbError || remainingDbRecords !== 0 || verifyStorageError || remainingFiles.length !== 0) {
       console.error('[DATA_RESET_VERIFY_FAILED]', {
         resetId,
         verifyDbCode: verifyDbError?.code,
         remainingDbRecords,
-        remainingFiles: remainingFiles?.length || 0,
+        remainingFiles: remainingFiles.length,
       });
       return NextResponse.json(
         { success: false, lifecycleState: 'FAILED_REQUIRES_RETRY', resetId, error: 'Reset could not be fully verified. Please retry.' },

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { createClient as createServerClient, createAdminClient } from '@/lib/supabase/server';
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { checkDeleteAccountRateLimit } from '@/lib/security/rate-limit';
+import { purgeUserStorageFolder, type StorageClientLike } from '@/lib/supabase/storage-cleanup';
 
 const CONFIRMATION = 'DELETE MY ACCOUNT';
 
@@ -70,16 +71,9 @@ export async function POST(req: Request) {
       );
     }
 
-    // Step 1: Purge storage documents
+    // Step 1: Purge storage documents recursively with pagination
     try {
-      const { data: fileList } = await supabase.storage
-        .from('documents')
-        .list(user.id, { limit: 1000 });
-
-      const filePaths = (fileList || []).map((file) => `${user.id}/${file.name}`);
-      if (filePaths.length) {
-        await supabase.storage.from('documents').remove(filePaths);
-      }
+      await purgeUserStorageFolder(supabase as unknown as StorageClientLike, 'documents', user.id);
     } catch (storageError) {
       console.warn('[ACCOUNT_DELETE_STORAGE_CLEANUP_WARN]', {
         userId: user.id,

@@ -1,0 +1,35 @@
+# NisFlow Finance
+
+> Personal AI-powered double-entry finance companion and Indian tax/UPI intelligence platform.
+
+NisFlow Finance is built for individuals and households in India who want accurate personal accounting without spreadsheet drift. It pairs a paise-precision double-entry PostgreSQL ledger with Indian regulatory intelligence (Income Tax Act FY2025-26 Old vs New regime comparison, RBI/NPCI UPI limits, AIS/TIS reconciliation guidance) and a privacy-conscious Google Gemini AI companion.
+
+## Public Pages & Free Tools
+
+- [Home](https://nisflow.finance/): Product overview, core accounting capabilities, and sign-up.
+- [Pricing](https://nisflow.finance/pricing): Personal Free (₹0), NisFlow Pro (₹299/mo), and Family & CA Vault plans.
+- [FY2025-26 Income Tax Calculator](https://nisflow.finance/tools/tax-calculator): Interactive Old vs New tax regime comparator (Section 80C, 80D, 80CCD(1B) NPS, Section 24(b) home loan interest, 87A rebate, surcharge, and 4% cess).
+- [UPI & Payment Limits Checker](https://nisflow.finance/tools/upi-limits): NPCI & RBI payment rail limits (P2P, P2M, Tax, IPO/ASBA, UPI Lite) and bank-aware payment method recommendations (UPI vs NEFT vs RTGS vs IMPS).
+- [Privacy Policy](https://nisflow.finance/privacy): Infrastructure disclosures (Supabase RLS, Google Gemini API, Upstash Redis), export formats, and atomic account deletion.
+- [Terms & Conditions](https://nisflow.finance/terms): Non-advisory software disclaimer and accounting responsibilities.
+
+## Public Intelligence API (Rate-Limited)
+
+- `GET /api/finance/intelligence?type=upi-limits&category=p2p&amount=50000&bankId=HDFC`
+- `GET /api/finance/intelligence?type=payment-recommend&amount=150000&category=personal_transfer`
+- `GET /api/finance/intelligence?type=tax-compare&grossIncome=1500000&deduction80C=150000`
+- `GET /api/finance/intelligence?type=tax-config&regime=new&taxYear=FY2025-26`
+- `GET /api/finance/intelligence?type=bank-rules`
+- `GET /api/finance/intelligence?type=ais-guidance`
+
+## Core Authenticated Capabilities
+
+- Double-entry ledger with `Decimal.js` paise-level arithmetic and idempotent posting RPCs
+- Bank accounts, credit cards, cash, loans, SIP/mutual fund/stock/IPO tracking
+- Counterparty bill-splitting, receivables, payables, and recurring rules
+- Bank statement CSV/PDF reconciliation and AIS/TIS guidance
+- Full offline JSON & PostgreSQL SQL export and atomic account erasure
+
+## Non-Advisory Disclaimer
+
+NisFlow Finance is personal record-keeping and analytical software. It is NOT a registered financial advisor, Chartered Accountant, or banking institution. Tax and payment rule outputs are informational estimates—verify with official CBDT/RBI/NPCI circulars or a qualified Chartered Accountant.

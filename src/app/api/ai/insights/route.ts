@@ -44,7 +44,7 @@ export async function POST(req: Request) {
     // Fetch current month's transactions (capped at 100 to prevent huge prompts)
     const { data: currentMonthData, error } = await supabase
       .from('transactions')
-      .select('amount, direction, type, description, date, category:categories(name)')
+      .select('amount, direction, type, description, date, category:transaction_categories(name)')
       .eq('user_id', user.id)
       .gte('date', currentMonthStart)
       .order('date', { ascending: false })

@@ -64,7 +64,14 @@ export async function POST(req: NextRequest) {
 
     const { data: dueRules, error: rulesError } = await query;
     if (rulesError) {
-      return NextResponse.json({ error: rulesError.message }, { status: 500 });
+      console.error('[RECURRING_EXECUTE_RULES_ERROR]', {
+        code: rulesError.code,
+        message: rulesError.message,
+      });
+      return NextResponse.json(
+        { error: 'Failed to load due recurring transactions' },
+        { status: 500 }
+      );
     }
 
     if (!dueRules || dueRules.length === 0) {

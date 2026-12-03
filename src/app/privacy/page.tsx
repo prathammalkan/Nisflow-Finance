@@ -13,7 +13,7 @@ export default function PrivacyPolicyPage() {
       <header className="border-b border-border/60 bg-background/95 backdrop-blur-sm sticky top-0 z-30">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <Link
-            href="/dashboard"
+            href="/"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />

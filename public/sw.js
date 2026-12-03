@@ -72,8 +72,8 @@ self.addEventListener("push", (event) => {
     const data = event.data.json();
     const options = {
       body: data.body,
-      icon: "/1l.png", // Fallback to PWA icon
-      badge: "/1l.png",
+      icon: "/icon-192.png",
+      badge: "/icon-192.png",
       vibrate: [100, 50, 100],
       data: {
         dateOfArrival: Date.now(),
@@ -94,7 +94,8 @@ self.addEventListener("push", (event) => {
     event.waitUntil(
       self.registration.showNotification("NisFlow Finance", {
         body: event.data.text(),
-        icon: "/1l.png",
+        icon: "/icon-192.png",
+        badge: "/icon-192.png",
       })
     );
   }
@@ -104,7 +105,17 @@ self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   
   if (event.action === "explore" || !event.action) {
-    const urlToOpen = new URL(event.notification.data.url, self.location.origin).href;
+    const rawUrl = event.notification.data?.url || "/";
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(rawUrl, self.location.origin);
+    } catch {
+      parsedUrl = new URL("/", self.location.origin);
+    }
+    const urlToOpen =
+      parsedUrl.origin === self.location.origin
+        ? parsedUrl.href
+        : new URL("/", self.location.origin).href;
 
     event.waitUntil(
       self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((windowClients) => {

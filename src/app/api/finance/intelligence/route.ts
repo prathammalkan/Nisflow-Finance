@@ -9,6 +9,7 @@
  */
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { limitRequest, getClientIp } from '@/lib/security/rate-limit';
 import Decimal from 'decimal.js';
 
 // Phase 4 engine imports
@@ -84,6 +85,26 @@ function unauthorized() {
 }
 
 export async function GET(req: NextRequest) {
+  const ip = getClientIp(req);
+  const rateLimitResult = await limitRequest('finance_intelligence', ip, 60, 60);
+
+  if (rateLimitResult.status === 'rate_limited') {
+    return NextResponse.json(
+      { error: 'Too many requests. Please wait before retrying.' },
+      {
+        status: 429,
+        headers: { 'Retry-After': String(rateLimitResult.retryAfter) },
+      }
+    );
+  }
+
+  if (rateLimitResult.status === 'service_unavailable') {
+    return NextResponse.json(
+      { error: rateLimitResult.error },
+      { status: 503 }
+    );
+  }
+
   const { searchParams } = req.nextUrl;
   const type = searchParams.get('type');
 

@@ -8,6 +8,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { GlobalSearch } from "@/components/search/global-search";
 import { NotificationPanel } from "@/components/notifications/notification-panel";
+import { QuickExpenseNumpad } from "@/components/transactions/quick-expense-numpad";
 import { createClient } from "@/lib/supabase/client";
 import { useProfile } from "@/lib/hooks/use-profile";
 import { toast } from "sonner";
@@ -71,6 +72,7 @@ export function Header({ collapsed, setIsMobileOpen }: HeaderProps) {
       </div>
 
       <div className="flex items-center gap-2">
+        <QuickExpenseNumpad />
         {/* Theme toggle */}
         <button
           onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
