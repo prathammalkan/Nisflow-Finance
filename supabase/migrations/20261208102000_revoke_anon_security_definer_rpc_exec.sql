@@ -1,0 +1,17 @@
+REVOKE EXECUTE ON FUNCTION public.admin_exists() FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.approve_user(uuid) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.bootstrap_first_admin() FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.enforce_financial_relation_ownership() FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.get_admin_audit_log(integer) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.get_admin_user_list() FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.get_current_access_status() FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.get_people_ledger_summary(uuid) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.grant_admin_role(uuid) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.insert_system_audit_log(uuid, text, text, uuid, jsonb) FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.is_app_admin(uuid) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.is_user_approved() FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.is_user_approved(uuid) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.reactivate_user(uuid) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.revoke_admin_role(uuid) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.set_registration_mode(text) FROM PUBLIC, anon;
+REVOKE EXECUTE ON FUNCTION public.suspend_user(uuid, text) FROM PUBLIC, anon;
