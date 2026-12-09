@@ -38,7 +38,7 @@
     "@supabase/supabase-js": "^2.112.3",
     "@tanstack/react-query": "^5.101.4",
     "@tanstack/react-table": "^9.1.2",
-    "@upstash/ratelimit": "^2.0.8",
+    "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.38.2",
     "ai": "^7.0.66",
     "ci": "^2.3.0",
