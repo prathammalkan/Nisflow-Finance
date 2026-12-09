@@ -1,5 +1,10 @@
 # NisFlow Finance
 
+[![CI](https://github.com/prathammalkan/Nisflow-Finance/actions/workflows/ci.yml/badge.svg)](https://github.com/prathammalkan/Nisflow-Finance/actions/workflows/ci.yml)
+[![Live Production](https://img.shields.io/badge/Live-Vercel-000000?style=flat-square&logo=vercel)](https://nisflow-finance.vercel.app)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](./LICENSE)
+[![Security Policy](https://img.shields.io/badge/Security-Policy-green.svg?style=flat-square)](./SECURITY.md)
+
 > A full-stack personal financial operating system for India, built on an immutable double-entry PostgreSQL ledger, Row-Level Security across 52 tables, and deterministic tax/UPI/bank intelligence.
 
 **Live Production:** https://nisflow-finance.vercel.app  
